@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buletin Risiko Kebakaran Gambut Sabangau</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="screen">
+  <a href="#buletin">Buletin</a><a href="#data">Data dan imputasi</a><a href="#metode">Metodologi</a>
+</nav>
+<main>
+<section id="buletin">
+  <header>
+    <h1>Buletin Mingguan Risiko Kebakaran Gambut</h1>
+    <p>Sabangau, Kalimantan Tengah. <span id="periode"></span></p>
+  </header>
+  <p class="screen"><label>Pilih minggu <select id="minggu"></select></label> <button id="cetak">Cetak atau simpan PDF</button></p>
+  <div id="laporan">Memuat data…</div>
+  <p class="note">Bukan peringatan resmi. Disusun otomatis dari data sensor untuk keperluan pembelajaran.</p>
+</section>
+<section id="data" class="screen">
+  <h2>Data dan imputasi</h2>
+  <label>Variabel <select id="var"></select></label> <label><input type="checkbox" id="zoom"> Perbesar data hilang</label>
+  <div id="grafik"></div>
+  <h3>Evaluasi imputasi (10% disembunyikan, 30 ulangan)</h3>
+  <div class="scroll" id="evaluasi"></div>
+  <h3>Tabel data</h3>
+  <p>Sel merah bertanda * adalah data hilang yang sudah diisi metode terbaik. <button id="ekspor">Unduh CSV hasil</button></p>
+  <div class="scroll tall" id="tabel"></div>
+</section>
+<section id="metode" class="screen">
+  <h2>Metodologi dan keterbatasan</h2>
+  <p><b>Data.</b> 192 pengamatan harian lahan gambut Sabangau (dibagikan dosen): muka air tanah, kelembapan tanah, curah hujan, dan suhu permukaan. Berkas tidak memuat tanggal, sehingga waktu disebut “hari ke-”. Minggu dihitung mundur dari hari terakhir, sehingga periode paling awal bisa kurang dari tujuh hari.</p>
+  <p><b>Imputasi.</b> Interpolasi linier, rata-rata bergerak (tiga titik teramati di tiap sisi), dan spline kubik Catmull-Rom dibandingkan dengan menyembunyikan 10% data teramati secara acak. Metode dengan RMSE terkecil dipakai untuk tiap variabel. MAPE mengabaikan nilai nol.</p>
+  <p><b>Proyeksi.</b> Regresi linier atas 14 hari terakhir pada periode terpilih, diteruskan empat hari. Cara ini dipilih karena mudah dijelaskan dan menangkap arah tren terkini.</p>
+  <p><b>Klasifikasi.</b> Tingkat dasar dari muka air tanah (WT): Rendah bila WT ≥ −0,40 m; Sedang −0,70 sampai di bawah −0,40; Tinggi −0,90 sampai di bawah −0,70; Ekstrem di bawah −0,90. Naik satu tingkat bila kelembapan tanah di bawah 40%. Turun satu tingkat bila total hujan 7 hari ≥ 0,05 (satuan data), tetapi tidak menjadi Rendah selama WT di bawah −0,4 m. Ambang −0,4 m mengacu PP No. 57 Tahun 2016; batas lainnya adalah asumsi penulis.</p>
+  <p><b>Keterbatasan.</b> Aplikasi ini bukan alat peringatan resmi. Ambang belum divalidasi dengan kejadian kebakaran atau titik panas. Data hanya mewakili satu lokasi, satuan curah hujan tidak tercantum, dan proyeksi linier tidak mengenal hujan mendadak atau pola musiman. Imputasi juga memakai data sesudah celah, sehingga buletin periode lama dapat memuat informasi yang saat itu belum tersedia. Celah panjang lebih tidak pasti daripada celah satu hari. Uji acak umumnya menghasilkan celah pendek, sehingga galatnya cenderung optimistis.</p>
+  <p><b>Rujukan.</b> Mahdiyasa dkk. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532. Taufik dkk. (2022), Agricultural and Forest Meteorology. Paket peatfr, github.com/mellygsln/peatfr. Syam’ani (2025), Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1, ULM Press, Bab III. Huruf: Source Sans 3 dan Source Serif 4. Kode ditulis dengan bantuan AI (Claude).</p>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
